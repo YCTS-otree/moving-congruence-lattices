@@ -1,0 +1,790 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Successive minima of moving congruence lattices}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb Q(z)}
+\newcommand{\R}{\mathbb Q[z]}
+\newcommand{\ord}{\operatorname{ord}_0}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\shortname}{Successive minima of moving congruence lattices}
+\makeatletter
+\def\ps@working{\def\@oddhead{\small\rmfamily\shortname\hfill PREPRINT}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{working}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries PREPRINT\hfill 30 DECEMBER 2026}
+\par\vspace{6pt}\hrule\vspace{14pt}
+{\raggedright\LARGE\bfseries Successive minima of moving\\[3pt]
+congruence lattices\par}
+\vspace{8pt}
+{\small\itshape AI-assisted research. Internal review only. No external peer review or formal
+verification. No priority claim is made.\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+Fix coprime integers \(p>q\ge2\), a positive integer \(B\) and a
+rectangular polynomial matrix \(V\) over the integers. We study the
+lattice of pairs \((D,Z)\) satisfying
+\(p^m Z+V((q/p)^m)D\equiv0\bmod q^{Bm}\).
+All successive minima have limiting logarithmic growth rates. We
+identify these rates as the slopes of a lower convex polygon defined
+over \(\Q(z)\). Its vertices give subspaces whose specializations
+contain all sufficiently short vectors. The lower bound uses shifts
+by powers of a single \(S\)-unit to apply the Subspace Theorem to
+fixed forms on each quotient. For scalar \(D\), ranks of finitely many
+block Hankel matrices determine the entire polygon. In particular,
+the largest possible first rate is \(B^2\log q/(B+1)\) when there are
+at least \(B\) output coordinates. We characterize equality by full
+rank of the first \(B\) coefficient vectors.
+
+\section{A prescribed sequence of lattices}
+
+All logarithms are natural. Fix integers \(a,b,B\ge1\), coprime
+integers \(p>q\ge2\), and \(V\in\Z[z]^{b\times a}\). For \(m\ge1\) put
+\[
+       N=a+b,\qquad P=p^m,\quad Q=q^m,\qquad x=x_m=Q/P .
+\]
+Our lattice is
+\begin{equation}\label{lattice}
+ \Lambda_m=\{(D,Z)\in\Z^a\times\Z^b:
+                  PZ+V(x)D\equiv0\pmod{Q^B}\}.
+\end{equation}
+Powers of \(P\) are units modulo \(Q^B\), so the congruence is
+well defined. Only \(V\bmod z^B\) matters. We write
+\(\lambda_i(m)\) for the least \(H\) such that \(\Lambda_m\) contains
+\(i\) linearly independent vectors of sup norm at most \(H\).
+The index in \(\Z^N\) is \(Q^{Bb}\), since \(PZ\) alone covers
+all residues. Also \(1\le\lambda_i(m)\le Q^B\).
+The index controls the product of the minima. Our question concerns
+each minimum separately, along the full sequence of \(m\).
+
+For scalar \(D\) the first minimum is the smallest joint height of
+a positive multiplier and \(b\) integers realizing \(B\) prescribed
+steps of a recurrence. Even for one output the answer can depend on
+more than the ranks of the initial lists of coefficients. We give
+a finite computation in Section~\ref{scalar}. For general \(a\) we give
+a variational formula and identify the spaces at the breaks.
+
+\paragraph{The cost of a subspace.}
+Use the coordinates \(Y=(D,PZ)^{\top}\), understood as a
+column with two blocks. Write \(K=\K\) and \(R=\R\).
+For a \(d\)-dimensional \(K\)-subspace \(W\subseteq K^N\), \(d>0\),
+let \(U=\binom{U_D}{U_Z}\) have as columns an \(R\)-basis of
+\(W\cap R^N\). This module is saturated, meaning that its quotient
+in \(R^N\) is torsion free. Since \(R\) is a principal ideal domain,
+the module is a direct summand and \(U\) has a polynomial left inverse.
+Write \(W(x)\) for the column space of \(U(x)\) over \(\Q\).
+
+For a set \(I\) of \(d\) row indices, let \(w_I\) be the corresponding
+minor of \(U\), and \(b_I\) the number of its rows in the last block.
+Extrema below use only nonzero minors. Write \(\ord w\) for the
+order of vanishing at zero. Let \(\nu_1,\ldots,\nu_d\) be the Smith
+orders of \(U_Z+V U_D\) at zero, using \(+\infty\) for missing
+diagonal entries. Thus locally invertible row and column operations
+over \(R_{(z)}\) put this matrix in diagonal form with nonzero entries
+\(z^{\nu_i}\). Set \(f(0)=0\) and
+\begin{equation}\label{cost}
+\begin{split}
+ f(W)={}&\max_I(\deg w_I+b_I)\log p\\
+        &-\min_I\big(b_I\log p+(\ord w_I)\log(p/q)\big)\\
+        &+\log q\sum_{i=1}^d(B-\nu_i)_+ ,
+\end{split}
+\end{equation}
+where \(y_+=\max(0,y)\). A change of basis multiplies the maximal
+minors by one nonzero rational constant and preserves the Smith
+orders. Thus both \(W(x)\) and \(f(W)\) are intrinsic.
+
+\begin{theorem}\label{main}
+Let \(\mathcal P\) be the lower convex envelope of the points
+\((\dim W,f(W))\) for all \(K\)-subspaces of \(K^N\). It runs from
+\((0,0)\) to \((N,bB\log q)\). For \(1\le i\le N\),
+\begin{equation}\label{slopes}
+   \lim_{m\to\infty}\frac{\log\lambda_i(m)}{m}
+           =\mathcal P(i)-\mathcal P(i-1)=:\sigma_i .
+\end{equation}
+At every interior vertex of abscissa \(d\) there is a unique
+\(d\)-dimensional \(W_d\) with \(f(W_d)=\mathcal P(d)\).
+These spaces are nested. For each \(\sigma_d<\kappa<\sigma_{d+1}\)
+and all sufficiently large \(m\),
+\[
+ \operatorname{span}_{\Q}
+ \{(D,PZ)^{\top}:(D,Z)\in\Lambda_m,\quad
+                 \|(D,Z)\|_\infty\le e^{\kappa m}\}=W_d(x).
+\]
+\end{theorem}
+
+The minima defining the envelope by dimension are attained. Indeed
+the first two terms of \eqref{cost} have nonnegative sum by comparison
+on a single minor. If \(e=\max_I\deg w_I\), their sum is also at least
+\((e-d)\log p\), because \(U(0)\) has full column rank. A bound on
+\(f(W)\) therefore bounds \(e\), leaving only finitely many cost
+values. For \(W=K^N\) take \(U=I_N\) to get the stated endpoint.
+
+\paragraph{Related work.}
+Evertse and Ferretti~\cite[Thm.~16.1]{EF} give asymptotic successive
+infima and a filtration for twisted heights with fixed forms and
+weights. Breuillard and de Saxc\'e~\cite[Thms.~3 and~7]{BS} develop
+the polygon and filtration for diagonal flows, including an
+\(S\)-arithmetic theorem for almost every fixed matrix under their
+measure and algebraicity hypotheses. We use the same principle of
+comparing a subspace with its extensions. In \eqref{lattice} the local
+forms themselves may change at every prescribed step.
+For example the logarithmic projective height of \([1:x_m]\) equals
+\(m\log p\). Thus a small-coefficient hypothesis such as that in the
+moving hyperplane theorem of Ru and Vojta, as stated in
+\cite[Thm.~2.4(3)]{Quang}, need not hold for points of logarithmic
+height \(O(m)\).
+
+The use of powers, shifts and pivot columns in a Subspace Theorem
+argument has a direct precedent in Shiwei Chen's preprint
+\cite[\S\S2.3--2.5]{Chen}. Here we keep track of the determinant
+contribution at both ends of the polynomial degree range and pass to
+quotients of rational function spaces. The arithmetic input is
+Schlickewei's fixed-form Subspace Theorem. We obtain no effective
+rate of convergence. The data \(p,q,a,b,B,V\) are fixed throughout
+the limit.
+
+\section{Local determinants and an upper bound}
+
+Let \(S\) consist of the real place and the primes dividing \(pq\).
+Use \(|\ell|_\ell=\ell^{-1}\) for a prime \(\ell\).
+At each place take the following rows on \(Y\), with a positive
+weight \(\rho\) multiplying each absolute value. The symbols \(D\)
+and \(PZ\) in the table denote their individual coordinate rows.
+\[
+\begin{array}{c|c|c}
+ v & \text{rows} & \text{respective weights}\\ \hline
+ \infty\ \text{or}\ \ell\mid p & D,\ PZ & 1,\ |P|_v^{-1}\\
+ \ell\mid q & \text{all coordinates},\ [V(z),I_b] & 1,\ |Q|_\ell^{-B}
+\end{array}
+\]
+For rational \(Y\) the weighted bounds at finite places are one,
+with ordinary integrality at primes outside \(S\). These conditions
+are exactly \((D,Z)\in\Lambda_m\). The real bound \(H\) represents
+\(\|(D,Z)\|_\infty\le H\).
+
+Restrict the rows to \(W\) by multiplying on the right by \(U(z)\).
+Let \(M_v(W)\) be the largest absolute determinant of \(d\)
+restricted rows at \(x\), times the product of their weights. Use
+\(M_v(0)=1\). Every nonzero candidate has logarithm linear in \(m\)
+up to \(O_W(1)\). Indeed for a fixed nonzero rational function
+\(g(z)\) the size of \(g(x)\) is comparable to
+\(|x|_v^{\ord g}\) when \(|x|_v<1\), and to
+\(|x|_v^{\deg g}\) when \(|x|_v>1\), using degree of the numerator
+minus degree of the denominator. Here and below comparisons hold
+for all sufficiently large \(m\). We may therefore choose fixed
+rows attaining each maximum within a constant factor.
+
+\begin{lemma}\label{local}
+For every fixed \(W\) of dimension \(d>0\),
+\begin{equation}\label{volume}
+ \sum_{v\in S}\log M_v(W)=m f(W)+O_W(1),\qquad
+ \sum_{i=1}^d\log\lambda_i(m)\le m f(W)+O_W(1).
+\end{equation}
+The second inequality holds also for the first \(d\) minima
+restricted by \(Y\in W(x)\).
+\end{lemma}
+\begin{proof}
+At infinity the exponent for a minor \(I\) is
+\(-b_I\log p-(\ord w_I)\log(p/q)\). At primes dividing \(p\),
+\(|x|_\ell=|P|_\ell^{-1}\), so maximizing and summing there gives
+the first term of \eqref{cost} after division by \(m\), up to \(O_W(1/m)\).
+At \(\ell\mid q\) the unweighted coordinate rows restricted to \(U(x)\)
+can be replaced by the parameter coordinates at bounded cost in both
+directions, since \(U\) and its polynomial left inverse stay bounded.
+Likewise the Smith transformations at zero and their inverses have
+bounded entries at \(x\). Such changes affect the maximum determinant
+by bounded factors by multilinearity. Thus at this place
+\[
+                 M_\ell(W)\asymp_W
+              \prod_{i=1}^d\max(1,|Q|_\ell^{\nu_i-B}),
+\]
+with factor one for a missing entry. This proves the first assertion.
+
+In the parameter space \(Y=U(x)u\) the real body of bound one has
+volume comparable to \(M_\infty(W)^{-1}\). Indeed, in coordinates
+given by a maximizing weighted minor, every other weighted row has
+coefficients bounded by one by Cramer's rule. Thus the body lies
+between two fixed cubes in those coordinates. At a finite place
+the weights are absolute values of scalars. The same argument with
+the ultrametric inequality gives exactly \(M_\ell(W)^{-1}\) for the
+local volume, normalizing \(\Z_\ell^d\) to volume one.
+
+Outside \(S\), \(x\) is a unit. The local parameter lattice equals
+\(\Z_\ell^d\) except at finitely many fixed primes, where its volume
+stays bounded above and below, using again \(U\) and its left
+inverse. The covolume of the rational parameter lattice in real
+space is the reciprocal product of the finite local volumes. To see
+this, clear denominators so that the local lattices are contained
+in the standard ones, multiply their indices by the Chinese remainder
+theorem, and undo the scaling. Applying Minkowski's second theorem
+to the real body gives the product bound for the restricted minima.
+The unrestricted minima can only be smaller.
+\end{proof}
+
+\section{A lower bound on a quotient}\label{quotient}
+
+We first record how to use fixed rational linear forms in place
+of a matrix evaluated at \(x\). The cost of this replacement
+depends on a determinant, including at the places where \(x\)
+grows.
+
+\begin{lemma}\label{pivot}
+Let \(A(z)\in R^{s\times s}\) have nonzero determinant and entry
+degrees at most \(L\). For \(h>L\) put \(l=h-L\).
+Take \(sh\) variables \(w_{ij}\), \(0\le i<h,\ 1\le j\le s\),
+and the \(sl\) forms
+\[
+ F_{ir}(w)=\sum_{j=1}^s\sum_{b=0}^L [z^b]A_{rj}(z)\,w_{i+b,j},
+               \qquad 0\le i<l,\quad 1\le r\le s .
+\]
+Complete them to a basis by retaining \(sL\) coordinate forms.
+Let \(J_-\) and \(J_+\) be the minimum and maximum possible sums of
+the layer indices \(i\) of the \(sl\) coordinates \emph{removed}.
+Then
+\begin{equation}\label{pivotcost}
+ \begin{split}
+ J_-&=sl(l-1)/2+l\,\ord\det A+O_{s,L}(1),\\
+ J_+&=sl(l-1)/2+l\,\deg\det A+O_{s,L}(1).
+ \end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficient matrix of the new forms represents right
+multiplication by \(A\) on polynomial rows of degree below \(l\).
+This map is injective. The removed coordinates must index an
+independent set of \(sl\) columns, and this suffices.
+
+Let \(r_j\) be the rank of columns in layers \(0,\ldots,j-1\).
+Greedily taking independent columns from low to high layers attains
+\(r_j\) in every prefix, hence \(J_-=\sum_{j=1}^h(sl-r_j)\).
+For \(j\le l\) the rows available as multipliers cover all rows
+modulo \(z^j\). The Smith orders \(\tau_i\) of \(A\) at zero give
+\[
+ r_j=sj-\sum_{i=1}^s\min(j,\tau_i),\qquad
+ \sum_i\tau_i=\ord\det A\le sL .
+\]
+Summation up to \(l\) gives the first formula within \(O_{s,L}(1)\).
+The last \(L\) summands are at most \(sl-r_l\le sL\) each.
+Reversing input and output layers replaces \(A\) by
+\(A^\#(z)=z^L A(1/z)\). Since
+\(J_+(A)=sl(h-1)-J_-(A^\#)\) and
+\(\ord\det A^\#=sL-\deg\det A\), the second formula follows.
+\end{proof}
+
+\begin{lemma}\label{shift}
+For each \(v\in S\) fix a nonsingular \(s\times s\) matrix \(A_v\)
+over \(K\). Along an infinite sequence of \(m\), let \(u=u_m\in\Q^s\)
+be nonzero. Suppose that for fixed integers \(c\ge1,\ E\ge0\)
+we have \(cP^E u\in\Z^s\) and \(\|u\|_\infty\le e^{O(m)}\).
+Given positive bounds \(F_{v,j}\), assume
+\[
+   |(A_v(x)u)_j|_v\le F_{v,j},\qquad
+   \sum_{v\in S}\log
+    \frac{\prod_{j=1}^s F_{v,j}}{|\det A_v(x)|_v}\le-\delta m
+\]
+for some fixed \(\delta>0\).
+Then a fixed nonzero polynomial row \(C(z)\in R^{1\times s}\)
+satisfies \(C(x_m)u_m=0\) along an infinite subsequence.
+\end{lemma}
+\begin{proof}
+Clear polynomial denominators in each row and multiply its bound by
+the corresponding local absolute value. The ratios are unchanged,
+and we may omit finitely many exceptional \(m\). Use a common degree
+bound \(L\) and take \(h>L\) with \(sh\ge2\).
+Specialize \(w_{ij}=x^i u_j\) in Lemma~\ref{pivot}.
+The new forms at \(v\) have values \(x^i(A_v(x)u)_r\).
+Choose \(J_-\) if \(|x|_v<1\), \(J_+\) if \(|x|_v>1\).
+All these forms and retained coordinates are fixed rational forms
+for fixed \(h\).
+
+Put \(J=sh(h-1)/2\) and let \(\tau_v\) denote the order or degree
+in the corresponding line of \eqref{pivotcost}.
+The powers of \(|x|_v\) from the new and retained forms together have
+total exponent
+\[
+    sl(l-1)/2+J-J_\pm=J-l\tau_v+O_{s,L}(1).
+\]
+The retained \(sL\) factors \(u_j\) at each place have size at most
+\(e^{O(m)}\) by the hypotheses on size and denominators.
+As \(|\det A_v(x)|_v\asymp |x|_v^{\tau_v}\), the local product
+of all \(sh\) absolute values is at most
+\[
+   |x|_v^J
+   \left(\frac{\prod_j F_{v,j}}{|\det A_v(x)|_v}\right)^l
+                            \exp(O(m)+O(h)).
+\]
+The constant in \(O(m)\) is independent of \(h\). It accounts in
+particular for the bounded error in the exponent in \eqref{pivotcost}.
+The product of \(|x|_v^J\) over \(S\) is one. Fix \(h\) large enough
+that the resulting exponent \(-l\delta m+O(m)+O(h)\) is at most
+\(-\delta' m\) for some \(\delta'>0\) and all large \(m\).
+
+The vector \(w'=cP^{E+h-1}w\) is integral, nonzero and of sup norm
+at most \(\exp(O_h(m))\). The scaling changes the product over \(S\)
+by at most a fixed factor, as \(P\) is an \(S\)-unit. Thus for some
+\(\epsilon>0\) the product of the absolute values on \(w'\)
+is at most \(\|w'\|_\infty^{-\epsilon}\).
+Schlickewei's Subspace Theorem in the integer form
+\cite[Thm.~2.3]{Bilu} puts all these vectors in finitely many proper
+rational linear subspaces. Its independent forms at each place
+are exactly the completed basis above. A fixed nonzero rational
+relation recurs infinitely often. Removing the common scalar and
+collecting powers of \(x\) gives \(C(x)u=0\). Distinct coordinates
+for each pair \((i,j)\) ensure that \(C\) is a nonzero row.
+\end{proof}
+
+\begin{proposition}\label{extension}
+Fix a proper \(K\)-subspace \(W_0\) of \(K^N\). Suppose infinitely
+many \(m\) admit \((D,Z)\in\Lambda_m\) of norm at most \(e^{\kappa m}\)
+with \(Y\notin W_0(x)\). There is a fixed strict extension
+\(W\supsetneq W_0\) satisfying
+\begin{equation}\label{delta}
+      f(W)-f(W_0)\le \kappa(\dim W-\dim W_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose one witness for each of these \(m\). Among fixed extensions
+containing \(Y\) after specialization for infinitely many of the
+chosen indices, take \(W\) of least dimension and pass to the
+corresponding subsequence. Put \(d_0=\dim W_0\) and
+\(s=\dim W-d_0>0\). The quotient of the two saturated polynomial
+modules is torsion free, so extend a basis of the first to a basis
+\(U=[U_0,U_1]\) of the second. Write
+\[
+              Y=U_0(x)u_0+U_1(x)u,\qquad u\ne0.
+\]
+A polynomial left inverse of \(U\), integrality of \(Y\) and
+\(\|Y\|_\infty\le P e^{\kappa m}\) give exactly the size and
+denominator conditions of Lemma~\ref{shift} on \(u\).
+
+At each place restrict the rows of Section~2 to \(U\), and choose
+\(d_0\) of them, indexed by \(I\), realizing \(M_v(W_0)\) within
+a constant factor on the first \(d_0\) columns.
+Use those rows to eliminate these columns from all other rows over
+\(K\), before applying any weights. If \(d_0=0\) this step is empty.
+The residual rows \(R_j(z)\) on the last \(s\) columns are fixed.
+After evaluation and weighting, the elimination coefficients
+are bounded. Indeed if a row of weight \(\rho_j\) uses a pivot
+of weight \(\rho_i\) with coefficient \(c_{ji}(x)\), then
+\(\rho_j|c_{ji}(x)|_v/\rho_i\) is a ratio of weighted minors,
+bounded by Cramer's rule and the pivot choice. Consequently
+\[
+    \rho_j |R_j(x)u|_v\ll H_v,\qquad
+        H_\infty=e^{\kappa m},\quad H_\ell=1 .
+\]
+
+The maximum weighted determinant of \(s\) residual rows has size
+\(\asymp M_v(W)/M_v(W_0)\). Appending the pivot rows proves the
+upper bound. For the reverse bound,
+expand a maximal determinant multilinearly after expressing each
+weighted row as its residual plus a bounded combination of weighted
+pivot rows. Every nonzero term uses exactly \(d_0\) pivots, and
+there are boundedly many terms. As before, a fixed selection of
+residual rows attains the required size up to a bounded factor.
+Use these rows as \(A_v\) in Lemma~\ref{shift}, with respective
+bounds \(F_{v,j}=C_v H_v/\rho_j\) for a sufficiently large constant
+\(C_v\). By \eqref{volume} the sum of logarithms in that lemma is
+\[
+             m\big(s\kappa-f(W)+f(W_0)\big)+O(1).
+\]
+If \eqref{delta} failed, the lemma would give a fixed nonzero
+polynomial relation on \(u\) along an infinite subsequence.
+Imposing it on the last \(s\) parameters defines a proper subspace
+of \(W\) containing \(W_0\). Its specialization contains the
+witnesses on that subsequence apart from finitely many indices,
+since the row specializes to a nonzero row eventually. This
+contradicts minimality of \(\dim W\).
+\end{proof}
+
+\section{Recovering the polygon}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with \(W_0=0\). Having chosen \(W_j\ne K^N\), choose \(W_{j+1}\)
+among strict extensions minimizing
+\[
+            \theta_{j+1}=
+            \frac{f(W_{j+1})-f(W_j)}{\dim W_{j+1}-\dim W_j},
+\]
+taking largest dimension in a tie. The finiteness of bounded cost
+values ensures existence. Write \(d_j=\dim W_j\).
+The slopes increase strictly. Otherwise the combined extension over
+two steps gives a smaller slope or the same slope with larger
+dimension at the first step.
+
+For any \(\kappa<\theta_{j+1}\), Proposition~\ref{extension} implies
+that eventually all vectors of norm at most \(e^{\kappa m}\)
+have \(Y\in W_j(x)\). Thus
+\(\liminf_m m^{-1}\log\lambda_{d_j+1}(m)\ge\theta_{j+1}\),
+and this lower bound applies to every index through \(d_{j+1}\).
+Inductively suppose the sum of the first \(d_j\) scaled logarithms
+converges to \(f(W_j)\), starting with the empty sum.
+Lemma~\ref{local} at \(W_{j+1}\) bounds the limsup of the sum of
+the new terms by
+\((d_{j+1}-d_j)\theta_{j+1}\). Hence each new term converges
+to \(\theta_{j+1}\), completing the induction.
+
+The resulting polygon is convex, passes through the selected
+points, and lies below all points by Lemma~\ref{local}. Convexity
+between consecutive selected points now identifies it with
+\(\mathcal P\). For \(0<d_j<N\) and
+\(\theta_j<\kappa<\theta_{j+1}\), the short vectors lie in
+\(W_j(x)\) and include \(d_j\) independent vectors there in the
+\(Y\) coordinates. This proves the asserted span.
+
+If another \(W\) of dimension \(d_j\) gives the same cost, the
+sum of log minima restricted to \(W(x)\) exceeds the corresponding
+unrestricted sum by \(o(m)\), by \eqref{volume} and the limit just
+proved. Each difference is nonnegative, so the last restricted
+minimum also has rate \(\theta_j\). Hence \(W(x)=W_j(x)\) for all
+large \(m\). The minors testing equality of the two column spaces
+then vanish at infinitely many distinct \(x_m\), so they vanish
+identically and \(W=W_j\).
+\end{proof}
+
+\section{One multiplier and a finite rank formula}\label{scalar}
+
+Now take \(a=1,\ b=k\), so \(N=k+1\). Write \(V(z)=\sum_{j<B}V_j z^j\)
+after truncation, with \(V_j\in\Z^k\) columns. Define
+\[
+ H_m=\min\{\max(D,\|Z\|_\infty):(D,Z)\in\Lambda_m,\ D>0\}.
+\]
+We allow \(D\) to share factors with \(q\). The usual vector rational
+reconstruction problem asks for rational numbers from modular
+images under size conditions, as in Bright and Storjohann~\cite{Bright}.
+Here a common integer multiplier suffices. In fact
+\(H_m=\lambda_1(m)\) for every \(m\). A nonzero vector with \(D=0\)
+has norm at least \(Q^B\), and \((Q^B,0)\) is available. A vector
+with \(D<0\) can be negated.
+
+Equivalently, \eqref{lattice} requires that starting at \(Z_0=Z\)
+one can perform \(B\) integral steps
+\[
+                  QZ_{j+1}=PZ_j+D V_j\qquad (0\le j<B).
+\]
+Indeed expanding \(Q^BZ_B\) gives \(P^{B-1}(PZ+D V(x))\).
+Conversely, reducing this expression modulo \(Q^i\) and cancelling
+\(P^{B-i}\) for each \(1\le i\le B\) gives integrality at every step.
+
+Put \(v(z)=(1,-V(z)^{\top})^{\top}\).
+For \(0\le t\le B\) define the module of polynomial rows and its
+shifted degree by
+\[
+  M_t=\{A\in R^{1\times N}: A v\equiv0\bmod z^t\},\qquad
+  \deg_*A=\max\{\deg A_0+1,\deg A_1,\ldots,\deg A_k\},
+\]
+using \(\deg 0=-\infty\).
+Let \(\mu_i(t)\) be the least integer \(l\) for which \(M_t\) contains
+\(i\) rows independent over \(K\) of shifted degree at most \(l\).
+Set \(S_c(t)=\sum_{i=1}^c\mu_i(t)\), including \(S_0(t)=0\).
+
+\begin{theorem}\label{algorithm}
+For every \(1\le d\le N\),
+\begin{equation}\label{scalarcost}
+ g_d:=\min_{\dim W=d} f(W)=
+  \min_{0\le t\le B}\{S_{N-d}(t)\log p+(Bd-t)\log q\}.
+\end{equation}
+Thus the lower convex hull of \((0,0)\) and \((d,g_d)\) gives all
+the rates in Theorem~\ref{main}, and
+\begin{equation}\label{first}
+              \lim_{m\to\infty}\frac{\log H_m}{m}
+                          =\min_{1\le d\le N} g_d/d .
+\end{equation}
+The integers \(\mu_i(t)\) can be obtained from rational ranks alone.
+For integer \(1\le h\le t+1\) let
+\begin{equation}\label{rank}
+ G_t(h)=h+\rank_{\Q}
+ \big((V_{i+j})_\alpha\big)_{
+      \substack{0\le i\le t-h\\0\le j<h,\ 1\le\alpha\le k}},
+ \qquad G_t(0)=0 .
+\end{equation}
+Rows are indexed by \(i\), columns by \((j,\alpha)\), and an empty
+matrix has rank zero. Interpolate linearly and extend constantly
+beyond \(t+1\). Then
+\begin{equation}\label{G}
+               G_t(y)=\sum_{i=1}^N\min(y,\mu_i(t))\qquad(y\ge0).
+\end{equation}
+\end{theorem}
+
+\paragraph{Polynomial bases.}
+Minimal polynomial bases and their duality are classical
+\cite{Forney,VD}. The modules \(M_t\) for \(t>0\) are approximant
+modules for one column and shift \((1,0,\ldots,0)\), in the
+terminology of \cite[Problem~1 and \S2.1]{JNV}. We give the
+degree arguments to track the cost of the first coordinate.
+
+In any polynomial row basis, read the leading row vectors after
+multiplying the first column by \(z\). If dependent, take a
+dependence, choose a participating row of largest shifted degree
+and cancel its leading vector by monomial multiples of the others.
+This is a unimodular operation lowering the total shifted degree.
+It terminates with independent leading vectors. In a combination of
+the resulting rows the shifted degree equals the maximum degree of
+a nonzero summand. Thus the sorted shifted degrees give the
+successive degrees over \(K\), and their sum equals the largest
+degree of a nonzero maximal minor with one added for a minor using
+the first column. The same reduction without a shift works for
+ordinary column degrees.
+
+For \(M_t\), the row \(z^t e_0^{\top}\) together with the \(k\)
+rows having the corresponding component of \(V\bmod z^t\) in the
+first column and \(I_k\) in the last \(k\) columns form a basis.
+Its determinant gives \(\sum_i\mu_i(t)=t+1\).
+In a reduced basis the rational dimension of the rows of shifted
+degree at most \(h-1\) is \(\sum_i(h-\mu_i(t))_+\).
+For \(1\le h\le t+1\), the last \(k\) entries have \(kh\) free
+coefficients before the congruence. The first entry is uniquely
+determined by the coefficients of degrees below \(h-1\) of their
+product with \(V\). The coefficients of degrees \(h-1,\ldots,t-1\)
+of that product must vanish. Reversing the \(h\) coefficients in
+each of the last entries gives exactly the matrix in \eqref{rank}.
+Subtract the dimension from \(Nh\) to obtain \eqref{G} at these
+integers. The degree sum proves the constant extension, and
+integrality gives the interpolation. In particular
+\(G_t(h)-G_t(h-1)=\#\{i:\mu_i(t)\ge h\}\).
+
+\paragraph{Computing the cost at a given contact order.}
+For \(W\) of dimension \(d\), define \(t(W)\) to be the largest
+\(0\le t\le B\) for which \(v\) is in the column span of \(U\)
+modulo \(z^t\), with coefficients in \(R/(z^t)\). Order zero is
+automatic. Let \(c=N-d\), and let \(A\) be a basis matrix for the
+saturated polynomial rows annihilating \(W\).
+Then \(t(W)\) is equivalently the largest such \(t\) with
+\(A v\equiv0\bmod z^t\). Indeed, completing \(U\) to a unimodular
+matrix gives such annihilating rows in the inverse, and this
+description survives reduction modulo \(z^t\).
+
+Write \(t=t(W)\). For \(1\le i\le B\), the kernel of \(U_Z+V U_D\)
+modulo \(z^i\) identifies via \(U\) with the vectors \(D v\)
+annihilated by \(A\) modulo \(z^i\). The admissible \(D\) form
+the ideal generated by \(z^{(i-t)_+}\) in \(R/(z^i)\), since the
+smallest order of the entries of \(A v\), truncated at \(B\),
+is \(t\). This also covers the empty annihilator.
+Thus the rational dimension of the kernel is \(\min(i,t)\).
+In Smith coordinates it is \(\sum_j\min(i,\nu_j)\).
+At \(i=B\) this gives the last term of \eqref{cost} as
+\((Bd-t)\log q\).
+
+Take \(U\) with independent leading column vectors, put
+\(e=\max_I\deg w_I\) and set \(\epsilon=1\) if some degree-\(e\)
+minor avoids the first row, zero otherwise.
+The maximal minors of \(A\) equal the complementary maximal minors
+of \(U\) up to signs and one common nonzero rational constant.
+Indeed over \(K\) the two lists are proportional by complementary
+minor expansion of a completion of \(U\) and its inverse.
+Both lists are primitive over \(R\), since both bases extend to
+unimodular matrices. Thus if \(A\) is shifted reduced, the sum of
+its shifted row degrees is \(e+\epsilon\), including zero for
+\(c=0\).
+
+When \(t>0\), \(U(0)\) spans \(v(0)\) among its columns, so its first
+row is nonzero and belongs to some nonsingular \(d\)-row minor.
+The minimum in \eqref{cost} is then \((d-1)\log p\). The maximum
+there is \((e+d-1+\epsilon)\log p\). Consequently
+\begin{equation}\label{contact}
+          f(W)=(e+\epsilon)\log p+(Bd-t)\log q\quad(t>0).
+\end{equation}
+When \(t=0\) we have \(f(W)\ge Bd\log q\).
+For \(d<N\) equality is attained by any coordinate space supported
+in the last \(k\) coordinates.
+
+\begin{proof}[Proof of \eqref{scalarcost}]
+At positive contact the reduced annihilator rows lie in \(M_t\),
+so their degree sum is at least \(S_c(t)\). At zero contact use
+\(S_c(0)=0\), since \(c\le k\). This bounds \(f(W)\) below by the
+right side of \eqref{scalarcost}.
+
+Conversely fix \(t\) and take \(c\) rows of a reduced basis of \(M_t\)
+of the smallest shifted degrees. Use their common kernel as \(W\).
+For \(c=0\) the full space has cost \(B(N-1)\log q\), at most the
+candidate for every \(t\). Otherwise write the selected rows as
+\(T A\) with \(A\) a shifted reduced basis of the saturated annihilator
+of \(W\). Here \(T\) is a polynomial square matrix with
+\(F=\det T\ne0\). Its effect on every maximal minor gives
+\[
+       e+\epsilon=S_c(t)-\deg F,\qquad
+       t(W)\ge t-\ord F .
+\]
+The second inequality follows on multiplying \(T A v\equiv0\bmod z^t\)
+by the adjugate of \(T\). For \(t(W)>0\) insert these bounds in
+\eqref{contact}. The loss in order costs at most
+\((\ord F)\log q\), covered by \((\deg F)\log p\).
+If \(t(W)=0\), then \(t\le\ord F\le S_c(t)\).
+A coordinate subspace in the last block has cost \(Bd\log q\),
+again no larger than the candidate. This proves \eqref{scalarcost}.
+The first slope of the polygon is \eqref{first}.
+\end{proof}
+
+All comparisons in this computation can be made exactly. Every
+candidate ordinate and every chord slope is a rational combination
+of \(\log p,\log q\). Clearing rational denominators and exponentiating
+reduces each comparison to one between integer products of powers
+of \(p\) and \(q\).
+
+\section{When ordinary ranks suffice}
+
+Set \(\beta=\log q/\log p\) and \(z_i=B\beta-\sigma_i/\log p\),
+so \(z_1\ge\cdots\ge z_N\ge0\).
+The block Hankel profiles give a second description of the slopes.
+For all \(y\ge0\),
+\begin{equation}\label{support}
+ \sum_{i=1}^N(z_i-y)_+
+      =\max\left(0,\ \max_{0\le t\le B}
+                             \{\beta t-G_t(y)\}\right).
+\end{equation}
+Indeed the left side is the maximum over \(0\le d\le N\) of
+\(d(B\beta-y)-\mathcal P(d)/\log p\). The maximum occurs at a
+vertex, so use \(g_d\) for \(d>0\) and zero at the origin.
+Substitute \eqref{scalarcost} and use
+\[
+ G_t(y)=\min_{0\le c\le N}\{S_c(t)+(N-c)y\}.
+\]
+Adding \(c=N\) here is harmless because \(S_N(t)=t+1>\beta t\).
+The outer zero in \eqref{support} accounts for the origin, which
+can be the sole maximizer for large \(y\).
+
+Let \(r_t=\rank_\Q[V_0,\ldots,V_{t-1}]\), with \(r_0=0\).
+Then \(G_t(1)=1+r_t\). Whenever
+\begin{equation}\label{rankcondition}
+                  \beta t\le 1+r_t\qquad(0\le t\le B),
+\end{equation}
+the right side of \eqref{support} vanishes for \(y\ge1\), and for
+\(0\le y\le1\) we have \(G_t(y)=(1+r_t)y\). Thus the prefix ranks
+alone determine every slope. The smallest \(y\) for which the left
+side vanishes is \(z_1\), giving
+\begin{equation}\label{simplify}
+           \lim_{m\to\infty}\frac{\log H_m}{m}
+             =\left(B-\max_{0\le t\le B}\frac{t}{1+r_t}\right)\log q .
+\end{equation}
+
+\begin{corollary}\label{rankcor}
+The first rate is at most \(B^2\log q/(B+1)\), with equality exactly
+when the \(B\) columns \(V_0,\ldots,V_{B-1}\) are independent.
+In that case the first \(B+1\) rates all equal this value and the
+remaining \(k-B\) rates are \(B\log q\).
+If \(r_B=B-1\), the first rate is \((B-1)\log q\).
+\end{corollary}
+\begin{proof}
+In full rank \(r_t=t\), so \eqref{rankcondition} holds. The right
+side of \eqref{support} becomes
+\((B\beta-(B+1)y)_+\). Its changes of slope give the stated
+multiplicities. If \(r_B=B-1\), then \(r_t\ge t-1\) and the maximum
+in \eqref{simplify} equals one.
+For arbitrary \(r_B<B\), \(M_B\) contains \(k-r_B\) independent
+rows of shifted degree zero. Taking \(d=1+r_B,\ t=B\)
+in \eqref{scalarcost} gives
+\[
+             \sigma_1\le\frac{B r_B}{1+r_B}\log q
+                              <\frac{B^2}{B+1}\log q .
+\]
+\end{proof}
+
+\paragraph{Repeated components.}
+For scalar \(D\), duplicate components of the polynomial column
+\(V\bmod z^B\) can be merged. Subtract the first corresponding
+\(Z\)-coordinate from every duplicate, a unimodular operation with
+both sup norm operator bounds at most two. The lattice becomes the
+direct sum of the reduced problem and one copy of \(Q^B\Z\) per
+deleted component. Each duplicate therefore contributes one rate
+\(B\log q\), and \(H_m\) is unchanged even at finite \(m\), by copying
+a representative value. With \(B\) fixed and coefficients from a
+fixed finite set, there are only finitely many possible reduced
+lists up to permutation. The corresponding asymptotic errors can
+be bounded uniformly over these lists, without implying a unique
+limit when the list changes with \(m\).
+
+\paragraph{Two scalar examples.}
+Let \(p=9,\ q=8,\ B=4,\ k=1\).
+For \(V(z)=1\), the shifted degrees are \((0,1)\) at \(t=0\)
+and \((1,t)\) at \(1\le t\le4\), using rows \((1,1),(0,z^t)\).
+Thus \(g_1=\log9\) and \(g_2=4\log8\), giving rates
+\(\log9,\ 4\log8-\log9\). The point \((D,Z)=(P,-1)\) realizes
+the first rate. For \(V(z)=1+z^2\) the prefix ranks are identical,
+but \eqref{rank} gives the following shifted degrees in order of \(t\),
+\[
+             (0,1),\quad (1,1),\quad (1,2),\quad
+             (2,2),\quad (2,3).
+\]
+Now \(g_1=2\log9>g_2/2\), so both rates equal \(2\log8\).
+These examples fall outside \eqref{rankcondition}.
+
+\paragraph{Scope.}
+Theorem~\ref{main} describes the rectangular case by minimization
+over rational function spaces. The finite rank algorithm of
+Theorem~\ref{algorithm} is for one multiplier. The proofs give no
+uniform threshold as the block length \(B\) grows or the input
+polynomials vary without a fixed finite list. The accompanying
+computations test finite identities and examples. The limiting
+statements depend on the argument above.
+
+\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{4pt}
+\bibitem{Bilu}
+Y.~F.~Bilu.
+\href{https://numdam.org/item/AST_2008__317__1_0.pdf}{The many faces
+of the Subspace Theorem}. S\'eminaire Bourbaki, expos\'e 967.
+\emph{Ast\'erisque} \textbf{317} (2008), 1--38.
+
+\bibitem{BS}
+E.~Breuillard and N.~de Saxc\'e.
+\href{https://ems.press/content/serial-article-files/48218}{A subspace
+theorem for manifolds}. \emph{Journal of the European Mathematical
+Society} \textbf{26} (2024), 4273--4313.
+
+\bibitem{Bright}
+C.~Bright and A.~Storjohann.
+\href{https://cs.uwaterloo.ca/~astorjoh/issac11ratrecon.pdf}{Vector
+rational number reconstruction}. Proceedings of ISSAC, 2011.
+
+\bibitem{Chen}
+Shiwei Chen. Complexity of algebraic-base expansions, algebraic independence,
+and Mahler's \(3/2\) problem.
+\href{https://hexagonmath.org/2612.03991v1}{Hexagon 2612.03991v1},
+preprint, 2026.
+
+\bibitem{EF}
+J.-H.~Evertse and R.~G.~Ferretti.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{A
+further improvement of the Quantitative Subspace Theorem}.
+\emph{Annals of Mathematics} \textbf{177} (2013), 513--590.
+
+\bibitem{Forney}
+G.~D.~Forney, Jr.
+\href{https://epubs.siam.org/doi/10.1137/0313029}{Minimal bases of
+rational vector spaces, with applications to multivariable linear
+systems}. \emph{SIAM Journal on Control} \textbf{13} (1975), 493--520.
+
+\bibitem{JNV}
+C.-P.~Jeannerod, V.~Neiger and G.~Villard.
+\href{https://perso.ens-lyon.fr/gilles.villard/BIBLIOGRAPHIE/PDF/fastappb.pdf}{Fast
+computation of approximant bases in canonical form}.
+\emph{Journal of Symbolic Computation} \textbf{98} (2020), 192--224.
+
+\bibitem{Quang}
+S.~D.~Quang. Schmidt's subspace theorem for moving hypersurfaces
+in subgeneral position.
+\href{https://arxiv.org/pdf/1610.08391}{arXiv:1610.08391v2}, 2017.
+
+\bibitem{VD}
+P.~Van Dooren and F.~M.~Dopico.
+\href{https://perso.uclouvain.be/paul.vandooren/publications/VanDoorenD18.pdf}{Robustness
+and perturbations of minimal bases}.
+\emph{Linear Algebra and its Applications} \textbf{542} (2018), 246--281.
+\end{thebibliography}
+\end{document}
